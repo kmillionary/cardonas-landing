@@ -1447,22 +1447,6 @@ input[type=range]::-moz-focus-outer {
   top: 100%;
 }
 
-.bottom-2{
-  bottom: 0.5rem;
-}
-
-.bottom-5{
-  bottom: 1.25rem;
-}
-
-.bottom-\[-10px\]{
-  bottom: -10px;
-}
-
-.bottom-\[-20px\]{
-  bottom: -20px;
-}
-
 .-z-10{
   z-index: -10;
 }
@@ -1991,6 +1975,11 @@ input[type=range]::-moz-focus-outer {
      object-fit: cover;
 }
 
+.object-top{
+  -o-object-position: top;
+     object-position: top;
+}
+
 .p-1{
   padding: 0.25rem;
 }
@@ -2189,14 +2178,14 @@ input[type=range]::-moz-focus-outer {
   color: rgb(79 70 229 / var(--tw-text-opacity));
 }
 
-.text-white{
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
-}
-
 .text-red-500{
   --tw-text-opacity: 1;
   color: rgb(239 68 68 / var(--tw-text-opacity));
+}
+
+.text-white{
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
 }
 
 .underline{
@@ -2472,24 +2461,12 @@ input[type=range]::-moz-focus-outer {
     position: absolute;
   }
 
-  .md\:left-\[30rem\]{
-    left: 30rem;
-  }
-
-  .md\:top-5{
-    top: 1.25rem;
-  }
-
-  .md\:top-10{
-    top: 2.5rem;
-  }
-
-  .md\:top-0{
-    top: 0px;
-  }
-
   .md\:bottom-\[-20px\]{
     bottom: -20px;
+  }
+
+  .md\:left-\[30rem\]{
+    left: 30rem;
   }
 
   .md\:order-2{
