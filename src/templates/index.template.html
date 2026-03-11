@@ -33,8 +33,12 @@
                     <nav class="flex grow">
                         <ul class="flex grow justify-end flex-wrap items-center">
                             <li class="ml-3">
+                                <a class="btn-sm text-blue-600 bg-white hover:bg-blue-50 w-full shadow-sm"
+                                    href="{{CALL_URL}}">Llamar {{CALL_LABEL}}</a>
+                            </li>
+                            <li class="ml-3">
                                 <a class="btn-sm text-white bg-blue-500 hover:bg-blue-600 w-full shadow-sm"
-                                    href="{{WHATSAPP_URL}}" target="_blank" rel="noreferrer">Contáctame</a>
+                                    href="{{WHATSAPP_URL}}" target="_blank" rel="noreferrer">WhatsApp</a>
                             </li>
                         </ul>
                     </nav>
@@ -76,13 +80,17 @@
                                         <a class="btn text-white bg-blue-500 hover:bg-blue-600 w-full shadow-sm"
                                             href="{{WHATSAPP_URL}}" target="_blank" rel="noreferrer">Cotiza ahora</a>
                                     </div>
+                                    <div>
+                                        <a class="btn text-blue-600 bg-white border border-blue-100 hover:bg-blue-50 w-full shadow-sm"
+                                            href="{{CALL_URL}}">Llamadas {{CALL_LABEL}}</a>
+                                    </div>
                                 </div>
                             </div>
 
                             <div class="max-w-sm mx-auto md:max-w-none md:absolute md:left-[30rem] md:ml-16 lg:ml-32 xl:ml-52 mt-12 md:-mt-12"
                                 data-aos="fade-left" data-aos-duration="1100">
-                                <img src="./images/hero-image.jpg" class="md:max-w-none rounded-full" width="922"
-                                    height="922" alt="Remodelaciones" fetchpriority="high" decoding="sync" />
+                                <img src="./images/hero-image.jpg" class="md:max-w-none rounded-full" width="528"
+                                    height="528" alt="Remodelaciones" fetchpriority="high" decoding="sync" />
                             </div>
                         </div>
                     </div>
@@ -125,7 +133,7 @@
             </section>
 
             <section>
-                <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="max-w-[1600px] mx-auto px-4 sm:px-6 xl:px-10">
                     <div class="py-12 md:pt-32 md:pb-20">
                         <div class="pb-12 md:pb-14">
                             <div class="relative text-center md:text-left">
@@ -140,24 +148,24 @@
                         </div>
 
                         <div class="relative" data-portfolio data-initial-visible="{{PORTFOLIO_INITIAL_VISIBLE}}">
-                            <div class="mb-8">
-                                <div class="flex flex-wrap justify-center md:justify-start -m-1.5">
-{{PORTFOLIO_CATEGORY_BUTTONS}}
-                                </div>
+                            <div class="max-w-3xl mb-10 md:mb-12 text-center md:text-left">
+                                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-blue-500 mb-3">Portafolio en movimiento</p>
+                                <p class="text-lg text-gray-500">Una selección de trabajos recientes en un feed visual pensado para móvil y desktop. Fotos y clips cortos conviven en una misma galería.</p>
                             </div>
 
                             <div class="relative">
-                                <div class="max-w-sm mx-auto sm:max-w-none grid gap-6 sm:grid-cols-2 md:grid-cols-3 items-start"
-                                    data-aos-id-inspiration data-portfolio-grid>
+                                <div class="portfolio-masonry" data-aos-id-inspiration data-portfolio-grid>
 {{PORTFOLIO_MEDIA_ITEMS}}
                                 </div>
 
-                                <p class="hidden mt-6 text-center text-gray-500" data-portfolio-empty>No hay proyectos para esta categoría todavía.</p>
-
-                                <div class="mt-10 flex justify-center">
-                                    <button class="btn text-white bg-blue-500 hover:bg-blue-600 shadow-sm" type="button"
-                                        data-portfolio-load-more>Ver más proyectos</button>
+                                <div class="portfolio-load-more-fade" data-portfolio-load-more-wrap>
+                                    <div class="portfolio-load-more-fade-inner">
+                                        <button class="btn text-white bg-blue-500 hover:bg-blue-600 shadow-sm" type="button"
+                                            data-portfolio-load-more>Ver más proyectos</button>
+                                    </div>
                                 </div>
+
+                                <p class="hidden mt-6 text-center text-gray-500" data-portfolio-empty>No hay proyectos para mostrar todavía.</p>
 
                                 <div class="mt-10 flex justify-center">
                                     <a class="btn text-white bg-blue-500 hover:bg-blue-600 shadow-sm"
@@ -233,8 +241,12 @@
                                 </div>
 
                                 <div class="shrink-0">
-                                    <a class="btn text-white bg-blue-500 hover:bg-blue-600 w-full shadow-sm"
-                                        href="{{WHATSAPP_URL}}" target="_blank" rel="noreferrer">Chatea por WhatsApp</a>
+                                    <div class="flex flex-col sm:flex-row gap-4">
+                                        <a class="btn text-white bg-blue-500 hover:bg-blue-600 w-full shadow-sm"
+                                            href="{{WHATSAPP_URL}}" target="_blank" rel="noreferrer">Chatea por WhatsApp</a>
+                                        <a class="btn text-blue-600 bg-white hover:bg-blue-50 w-full shadow-sm"
+                                            href="{{CALL_URL}}">Llamar {{CALL_LABEL}}</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -260,6 +272,18 @@
                 </div>
             </div>
         </footer>
+    </div>
+
+    <div class="portfolio-lightbox" data-portfolio-lightbox hidden>
+        <button class="portfolio-lightbox-backdrop" type="button" data-lightbox-close aria-label="Cerrar vista ampliada"></button>
+        <div class="portfolio-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Vista ampliada del portafolio">
+            <button class="portfolio-lightbox-close" type="button" data-lightbox-close aria-label="Cerrar vista ampliada">
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.4 4 10 8.6 14.6 4 16 5.4 11.4 10 16 14.6 14.6 16 10 11.4 5.4 16 4 14.6 8.6 10 4 5.4 5.4 4Z" />
+                </svg>
+            </button>
+            <div class="portfolio-lightbox-content" data-lightbox-content></div>
+        </div>
     </div>
 
     <script src="./js/vendors/aos.js"></script>

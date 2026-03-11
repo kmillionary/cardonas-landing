@@ -43,26 +43,244 @@
   height: 40px;
 }
 
+.portfolio-masonry {
+  column-gap: 1rem;
+  columns: 1;
+}
+
 .portfolio-card[hidden] {
   display: none;
 }
 
-.portfolio-video-trigger {
+.portfolio-card {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+.portfolio-card-surface {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #fff;
+  transition: transform 180ms ease;
+}
+
+.portfolio-card-media-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.portfolio-card-media-shell {
+  position: relative;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 1.5rem;
+}
+
+.portfolio-card-media-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 45%, rgba(15, 23, 42, 0.24) 100%);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.portfolio-card-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portfolio-video-badge {
+  position: absolute;
+  z-index: 1;
+  border-radius: 9999px;
+}
+
+.portfolio-video-badge {
+  top: 1rem;
+  left: 1rem;
+  background: rgba(15, 23, 42, 0.72);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.portfolio-card-body {
+  padding: 0.9rem 0.35rem 0.15rem;
+}
+
+.portfolio-card-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.portfolio-card-bottom-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.portfolio-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.portfolio-card-caption {
+  margin: 0.1rem 0 0;
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.portfolio-load-more-fade {
+  position: absolute;
+  right: 0;
+  bottom: 4.75rem;
+  left: 0;
+  display: flex;
+  min-height: 17rem;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8rem 1rem 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 18%, rgba(255, 255, 255, 0.76) 48%, rgba(255, 255, 255, 0.94) 72%, #ffffff 100%);
+  pointer-events: none;
+}
+
+.portfolio-load-more-fade.hidden {
+  display: none;
+}
+
+.portfolio-load-more-fade-inner {
+  pointer-events: auto;
+}
+
+.portfolio-card-more {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #111827;
+}
+
+.portfolio-card-more svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+body.portfolio-lightbox-open {
   overflow: hidden;
 }
 
-.portfolio-play-button {
+.portfolio-lightbox[hidden] {
+  display: none;
+}
+
+.portfolio-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+}
+
+.portfolio-lightbox-backdrop {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  inset: 0;
+  border: 0;
+  background: rgba(15, 23, 42, 0.84);
+}
+
+.portfolio-lightbox-dialog {
+  position: relative;
+  z-index: 1;
   display: flex;
-  height: 3.5rem;
-  width: 3.5rem;
-  transform: translate(-50%, -50%);
+  width: min(94vw, 1080px);
+  height: min(88vh, 880px);
+  margin: 6vh auto;
   align-items: center;
   justify-content: center;
+}
+
+.portfolio-lightbox-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-lightbox-media {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.45);
+}
+
+.portfolio-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
   border-radius: 9999px;
-  background-color: rgba(31, 41, 55, 0.8);
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+}
+
+.portfolio-lightbox-close svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+@media (min-width: 640px) {
+  .portfolio-masonry {
+    columns: 2;
+    column-gap: 1.25rem;
+  }
+
+  .portfolio-card {
+    margin-bottom: 1.25rem;
+  }
+
+  .portfolio-load-more-fade {
+    min-height: 20rem;
+    padding-top: 10rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-masonry {
+    columns: 3;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .portfolio-masonry {
+    columns: 4;
+  }
+}
+
+@media (hover: hover) {
+  .portfolio-card-surface:hover {
+    transform: translateY(-2px);
+  }
 }
