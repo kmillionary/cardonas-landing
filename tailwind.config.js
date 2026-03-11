@@ -1,5 +1,14 @@
+let formsPlugin = null;
+
+try {
+  // Allow CSS builds to run even when dependencies are fetched ephemerally.
+  formsPlugin = require("@tailwindcss/forms");
+} catch (error) {
+  formsPlugin = null;
+}
+
 module.exports = {
-  content: ["./**/*.html", "./js/**/*.js"],
+  content: ["./**/*.html", "./js/**/*.js", "./src/templates/**/*.html"],
   theme: {
     extend: {
       fontFamily: {
@@ -29,8 +38,5 @@ module.exports = {
       },
     },
   },
-  plugins: [
-    // eslint-disable-next-line global-require
-    require("@tailwindcss/forms"),
-  ],
+  plugins: formsPlugin ? [formsPlugin] : [],
 };

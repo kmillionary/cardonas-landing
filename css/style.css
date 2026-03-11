@@ -42,3 +42,27 @@
   width: 40px;
   height: 40px;
 }
+
+.portfolio-card[hidden] {
+  display: none;
+}
+
+.portfolio-video-trigger {
+  overflow: hidden;
+}
+
+.portfolio-play-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba(31, 41, 55, 0.8);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+}
