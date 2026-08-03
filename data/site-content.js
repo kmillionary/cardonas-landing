@@ -1,9 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const whatsappUrl = "https://wa.me/50231800479";
-const callUrl = "tel:30070264";
-const callLabel = "3007-0264";
+const whatsappUrl = "https://wa.me/50237204350";
+const callUrl = "tel:+50237204350";
+const callLabel = "3720-4350";
 const portfolioLocation = "Ciudad de Guatemala";
 
 const categoryLabels = {
